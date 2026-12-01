@@ -1,0 +1,62 @@
+/*
+ * SEONGHO FLOW — 디자인 토큰 (다크)
+ *
+ * DESIGN_BRIEF.md §3의 라이트 토큰(Ink #172623 / Accent #006E62 / Problem #A54D38)을
+ * 어두운 캔버스에 맞게 명도만 올린 값이다. 색상 의미는 그대로 유지한다.
+ *   accent  = 개선안, 핵심 표기, 액션        (원본 #006E62 계열)
+ *   problem = 문제 / 기존 대기 동선           (원본 #A54D38 계열) — 항상 라벨·선 형태와 함께 사용
+ *   qs      = QuickShelf 보드의 보라색 구조 포인트 (제품 시안 고유 색)
+ * CU 공식 CI를 모방하기 위한 색이 아니다.
+ */
+:root {
+  /* surface */
+  --bg: #0a0d0c;
+  --bg-raise: #111614;
+  --bg-raise-2: #18201d;
+  --bg-overlay: rgba(6, 8, 8, 0.94);
+
+  /* text */
+  --ink: #eef2ef;
+  --ink-2: #c7d0cb;
+  --muted: #8f9d97;
+  --faint: #66746e;
+
+  /* line */
+  --line: rgba(232, 240, 236, 0.1);
+  --line-strong: rgba(232, 240, 236, 0.22);
+
+  /* semantic */
+  --accent: #4cc3a6;
+  --accent-deep: #006e62;
+  --accent-soft: rgba(76, 195, 166, 0.13);
+  --problem: #e8886b;
+  --problem-soft: rgba(232, 136, 107, 0.13);
+  --qs: #a99cff;
+  --qs-soft: rgba(169, 156, 255, 0.13);
+
+  /* type */
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --fs-display: clamp(2.75rem, 1.4rem + 5.6vw, 7rem);
+  --fs-h2: clamp(2.25rem, 1.3rem + 3.9vw, 5rem);
+  --fs-h3: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem);
+  --fs-h4: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  /* layout */
+  --max: 1280px;
+  --max-wide: 1600px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --header-h: 64px;
+  --section-y: clamp(112px, 16vh, 220px);
+  --radius: 6px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 900ms;
+}
