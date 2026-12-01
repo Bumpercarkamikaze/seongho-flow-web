@@ -89,7 +89,7 @@ export function HeroPlan() {
       <line x1="960" y1="330" x2="1120" y2="330" stroke="var(--ink)" strokeWidth="6" strokeDasharray="10 6" />
       <Badge x={944} y={362} n="02" tone="ink" />
       <text className="t-strong" x="966" y="367" style={{ fontSize: 13 }}>
-        픽업월 · 위치 검토 중
+        Pickup Wall · 출입구 인근 외벽 (위치 검토)
       </text>
 
       {/* relocated cooking counter */}

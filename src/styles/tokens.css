@@ -33,6 +33,9 @@
   --problem-soft: rgba(232, 136, 107, 0.13);
   --qs: #a99cff;
   --qs-soft: rgba(169, 156, 255, 0.13);
+  /* Pickup Wall 냉장 칸 표시 — 항상 '냉장' 라벨과 함께 사용 */
+  --cold: #8cc4ec;
+  --cold-soft: rgba(140, 196, 236, 0.14);
 
   /* type */
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',

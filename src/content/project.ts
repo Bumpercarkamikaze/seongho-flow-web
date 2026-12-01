@@ -102,10 +102,10 @@ export const assets = {
     src: null,
     width: 1600,
     height: 1000,
-    alt: '편의점 벽면에 접한 픽업월 외관 콘셉트',
-    caption: '픽업월 전체 외관 콘셉트',
+    alt: '편의점 외관 한쪽 벽에 매립된 Pickup Wall 외관 콘셉트',
+    caption: 'Pickup Wall 외관 콘셉트',
     status: 'placeholder',
-    requirement: '편의점 벽면에 접한 점외 수령부. 인접 공용 공간을 가정하되 위치 미확정 표기.',
+    requirement: '매장 유리창·출입구와 조화되는 외벽 매립형. 전면 도어와 QR 인증부가 보이도록. 독립형 택배함처럼 보이지 않게. src를 채우면 섹션의 코드 입면도 대신 표시된다.',
   },
   /** QS-02 — QuickShelf 앞뒤 텔레스코픽 상세 보드 (미확보) */
   quickshelfTelescopic: {
@@ -150,7 +150,7 @@ export const hero = {
   ctaSecondary: { label: '문제부터 보기', href: '#problem' },
   legend: [
     { no: '01', name: 'Space Flow', text: '조리대를 라운지 쪽으로 옮기고, 그 자리에 기존 CU 무인계산대를 증설' },
-    { no: '02', name: 'Pickup Wall', text: '사전 주문 상품을 매장 벽면에서 수령 · 위치 검토 중' },
+    { no: '02', name: 'Pickup Wall', text: '사전 주문 고객·배달기사가 출입구 인근 외벽에서 수령 · 위치 검토 중' },
     { no: '03', name: 'QuickShelf', text: '배송 상자를 그대로 유제품 냉장 진열 서랍으로 · 위치 예시' },
   ],
   diagramNote: '개념 도식 · 비축척 · 실제 배치는 현장 실측 후 확정',
@@ -189,8 +189,8 @@ export const problem = {
     },
   ],
   extra: {
-    title: '구매만 하려는 고객도',
-    text: '입장 → 상품 탐색 → 결제 대기를 모두 거칩니다. 사전 주문 고객의 수령 동선을 점외로 분리하는 것이 두 번째 개선안의 출발점입니다.',
+    title: '받기만 하면 되는 사람도',
+    text: '미리 주문한 고객과 배달기사도 같은 출입구로 들어와 계산대 주변에서 기다립니다. 이 수령 동선을 매장 밖으로 분리하는 것이 두 번째 개선안의 출발점입니다.',
   },
   diagramNote: '가설 도식 · 현장 관찰 전 · 비축척',
 }
@@ -258,38 +258,210 @@ export const spaceFlow = {
 /* S03 Pickup Wall                                                     */
 /* ------------------------------------------------------------------ */
 
+/*
+ * 출처: docs/pickupwall/01_PickupWall_Research.md (팀 참고자료 패키지, 2026-12-01)
+ * 기존 PROJECT_BRIEF §2-02보다 최신 자료이므로 모듈 구성·제안 치수·이용자(배달기사)는 이 자료를 따른다.
+ */
 export const pickupWall = {
   eyebrow: 'Pickup Wall',
   no: '02',
-  title: ['매장에 들어가지 않아도', '되는 구매 경험.'],
-  body: '앱에서 미리 주문한 상품을 편의점 벽면의 픽업 공간에서 수령합니다. 사전 주문 이용자는 점내 구매 동선을 거치지 않아도 됩니다.',
-  sectionStatement: '직원은 안에서 넣고, 고객은 밖에서 꺼냅니다.',
-  customerFlow: ['상품 선택', '주문·사전 결제', '준비 완료 안내', '픽업 인증', '상품 수령'],
-  staffFlow: ['주문 확인', '상품 준비', '수령칸 투입', '준비 완료 처리'],
-  details: [
+  subtitle: '외벽 일체형 무인 픽업 시스템',
+  title: ['매장 밖에서 받으면,', '매장 안은 덜 붐빈다.'],
+  body: '편의점 출입구 인근 외벽의 일부를 양방향 보관함으로 바꿉니다. 미리 주문·결제한 고객과 배달기사는 매장에 들어오지 않고 밖에서 상품을 받습니다. 일반 구매 고객과 수령 고객의 동선을 나누는 서비스 디자인입니다.',
+  notThis: '택배함 설치나 무인 편의점 제안이 아닙니다.',
+
+  /** 다른 두 개선안과의 역할 구분 */
+  roles: [
+    { no: '01', name: 'Space Flow', text: '점내 결제 처리 능력을 늘린다' },
+    { no: '02', name: 'Pickup Wall', text: '점내로 들어오는 수령 수요를 줄인다', current: true },
+    { no: '03', name: 'QuickShelf', text: '진열·재고 작업을 줄인다' },
+  ],
+
+  /** 메인 비주얼 — 외벽 정면 (PW-01 확보 전 코드 도식) */
+  elevation: {
+    labels: {
+      ambient: '상온 6칸',
+      chilled: '냉장 6칸',
+      led: '상태 LED',
+      auth: 'QR · 일회용 PIN 인증',
+      canopy: '차양',
+      gap: '출입구와 이격',
+      zone: '외부 픽업존',
+    },
+    note: '개념 입면 · 건물 실측 없음 · 비축척 · 간판·외관은 예시',
+  },
+
+  /** 혼잡 전후 비교 — 같은 평면, 같은 방문객 가정 */
+  compare: {
+    title: '같은 매장, 다른 수령 동선.',
+    text: '같은 평면과 같은 방문객 수를 가정하고, 사전 주문 고객과 배달기사가 어디서 상품을 받는지만 바꿔 비교합니다.',
+    before: {
+      label: '변경 전',
+      summary: '일반 고객, 사전 주문 고객, 배달기사가 같은 출입구와 계산대 주변을 함께 사용합니다.',
+    },
+    after: {
+      label: '변경 후',
+      summary: '일반 고객만 점내 구매 동선을 이용합니다. 사전 주문 고객과 배달기사는 외부 픽업존에서 수령하고, 직원은 매장 안에서 보관함 뒷면으로 상품을 넣습니다.',
+    },
+    legend: {
+      general: '일반 구매 고객',
+      pickup: '사전 주문 고객',
+      rider: '배달기사',
+      staff: '직원 투입 동선',
+      overlap: '결제·수령 업무 중첩',
+    },
+    note: '개념 평면 · 비축척 · 설치 위치 미정 · 인원은 설명을 위한 예시',
+  },
+
+  /** 디자인 시안 (상세) */
+  detail: {
+    title: '안에서 넣고, 밖에서 꺼낸다.',
+    text: '하나의 보관함에 직원용 후면 도어와 고객용 전면 도어를 둡니다. 두 문은 동시에 열리지 않습니다.',
+    components: [
+      { title: '후면 도어', text: '매장 안 포장 작업대 쪽. 직원이 상품을 넣는다.' },
+      { title: '전면 도어', text: '매장 밖 픽업존 쪽. 인증한 고객·배달기사만 열린다.' },
+      { title: '인터록', text: '양쪽 문이 동시에 열리지 않도록 잠근다.' },
+      { title: '상태 LED', text: '해당 주문의 칸에만 불이 들어온다.' },
+      { title: 'QR · 일회용 PIN', text: '외부 인증부에서 주문을 확인한다.' },
+      { title: '센서 · 잠금', text: '전자 잠금, 도어 센서, 냉장 온도 센서, 직원용 수동 회수.' },
+    ],
+    specs: [
+      { k: '구성', v: '12칸 · 상온 6 / 냉장 6' },
+      { k: '크기', v: '약 W 1,500 × H 1,900 × D 550–700 mm' },
+      { k: '냉동', v: '확장 옵션' },
+      { k: '설치', v: '계산대·포장 작업대와 가까운 비구조 외벽 또는 유리창 구간 · 내력벽 철거 전제 없음' },
+    ],
+    specNote: '초기 콘셉트 제안값입니다. 실제 치수와 모듈 구성은 현장 실측, 상품 크기, 냉장 장치·통풍 공간, 수요에 따라 다시 설계합니다.',
+    sectionNote: '개념 단면 · 비축척 · 칸 수·치수·위치 미확정',
+  },
+
+  /** 사용 흐름 (운영 시나리오) */
+  flows: [
     {
-      title: '공간',
-      text: '계산·포장 작업과 가까운 벽면을 후보로 검토합니다. 구조벽 개조 여부, 시설 승인, 통로 및 수령 대기 공간은 미확정입니다.',
+      key: 'pickup',
+      who: '사전 주문 고객 · 배달기사',
+      where: '매장 밖',
+      steps: ['기존 앱에서 주문·결제', '준비 완료 알림 수신', '외부 픽업존에서 QR·PIN 인증', '지정 칸 LED 점등 · 문 열림', '수령 후 문 닫기 · 완료'],
     },
     {
-      title: '보관',
-      text: '상온 상품부터 운영 검증. 냉장·냉동 보관은 온도 유지·보관시간·위생·비용 검증 후 후속 검토합니다.',
+      key: 'staff',
+      who: '직원',
+      where: '매장 안',
+      steps: ['주문 확인', '상품 선별·포장', '후면 도어로 지정 칸에 투입', '준비 완료 처리'],
     },
     {
-      title: '직원 업무',
-      text: '주문 준비량과 픽업 가능 시간을 조절해 현장 계산 업무와 충돌하지 않도록 합니다. 품절·오투입·미수령·취소 대응을 함께 설계합니다.',
-    },
-    {
-      title: '품목',
-      text: '포장식품·음료 등 일반 상품을 가정합니다. 연령 확인이 필요한 담배·주류는 주문 범위에서 제외합니다.',
+      key: 'general',
+      who: '일반 구매 고객',
+      where: '매장 안',
+      steps: ['출입구로 입장', '상품 탐색', '계산대·무인계산대에서 결제'],
     },
   ],
+  flowNote: '사전 주문 고객은 매장 입장과 별도의 계산 없이 수령을 마칩니다. 기존 편의점 앱(예: 포켓CU) 연동은 개념 제안이며, 공식 연동이나 제휴가 확인된 것은 아닙니다.',
+
+  /** 기대 효과 & 검증 지표 */
+  effects: [
+    { title: '점내 체류 인원 감소', text: '수령만 하려는 방문객이 매장 안으로 들어오지 않습니다.' },
+    { title: '계산대 주변 수령 대기 감소', text: '계산대에서 주문 상품을 찾아 건네는 일이 줄어듭니다.' },
+    { title: '출입구 동선 교차 감소', text: '구매 고객과 수령 고객이 같은 출입구에서 엇갈리는 일이 줄어듭니다.' },
+    { title: '직원의 대면 전달 부담 완화', text: '준비한 상품을 보관함에 넣으면 전달이 끝납니다.' },
+  ],
+  effectsCaveat: '모두 실측 결과가 아닌 기대 효과입니다. 픽업으로 전환한 기존 방문객만큼만 입장 수요가 줄고, 신규 주문이나 직원의 피킹·포장 업무 증가로 효과가 상쇄될 수 있습니다.',
+  metrics: [
+    '피크타임 평균·최대 점내 체류 인원',
+    '계산대 평균 대기시간 · 계산대 접근 건수',
+    '외부 대기열 길이',
+    '픽업 완료 시간 · 직원 주문 준비 시간',
+    '보관함 점유율',
+  ],
+  metricsNote: '전후 비교 시 방문 수요, 시간대, 인원 조건을 같게 하거나 차이를 기록합니다.',
+
+  /** 실현 근거 — 성격이 다른 근거를 섞지 않는다 */
+  cases: {
+    title: '비슷한 설비, 비슷한 시도.',
+    groups: [
+      {
+        kind: '상용 설비',
+        items: [
+          {
+            name: 'Hatco Flav-R 2-Go Built-In Outdoor Locker System',
+            date: '2025-04-14',
+            fact: '외벽 매립형. 내부 투입·외부 수령, 7칸 또는 11칸, 상온 및 선택형 온장.',
+            links: [
+              { label: '제품', href: 'https://www.hatcocorp.com/en/equipment/food-holding-serving-equipment/order-pick-up-stations-food-lockers/flav-r-2-go-built-in-outdoor-locker-system-f2gbob-f2gbof' },
+              { label: '발표', href: 'https://www.hatcocorp.com/en/news/press-releases/detail/flav-r-2-go-built-in-outdoor-locker-system' },
+            ],
+          },
+          {
+            name: 'Hatco · Minnow Pass-Through Pickup Pod',
+            date: '2023-11-01',
+            fact: '후면 투입. 고객과 배달기사가 QR 또는 SMS 링크로 수령.',
+            links: [
+              { label: '제품', href: 'https://www.hatcocorp.com/en/equipment/food-holding-serving-equipment/order-pick-up-stations-food-lockers/minnow-pass-through-pickup-pod-mpp-pt' },
+              { label: '발표', href: 'https://www.hatcocorp.com/en/news/press-releases/detail/pass-through-pickup-pod' },
+            ],
+          },
+          {
+            name: 'JORDÃO Click & Collect',
+            date: '',
+            fact: '상온·냉장·냉동·온장 모델, 후면 투입형, 앱 연동 옵션.',
+            links: [
+              { label: '제품', href: 'https://jordao.jordao.com/en/catalog/click-and-collect-food-parcel-lockers-innovcool-supermarket-fish-seafood' },
+              { label: '소개', href: 'https://mkt.jordao.com/click-and-collect-automated-lockers/' },
+            ],
+          },
+        ],
+      },
+      {
+        kind: '편의점 도입 · 시험 운영',
+        items: [
+          {
+            name: '일본 세븐일레븐',
+            date: '2020-03-04',
+            fact: '도쿄 2개 점포에 이토요카도 온라인 주문용 상온·냉장·냉동 수령함을 시험 설치.',
+            links: [{ label: '공식 발표', href: 'https://www.sej.co.jp/company/news_release/news/2020/20200304.html' }],
+          },
+          {
+            name: '일본 패밀리마트 × Amazon Hub Locker',
+            date: '2019-09-18',
+            fact: '택배 수령함 도입. 계산대 대기와 전달 업무 감소를 도입 목적으로 명시.',
+            links: [{ label: '공식 발표', href: 'https://www.family.co.jp/company/news_releases/2019/20190918_02.html' }],
+          },
+        ],
+      },
+      {
+        kind: '국내 주문 서비스',
+        items: [
+          {
+            name: 'BGF리테일 포켓CU 편PICK',
+            date: '',
+            fact: '앱 주문·결제, 지정 시간 픽업 등 기존 주문 기능.',
+            links: [{ label: '이용약관', href: 'https://cu.bgfretail.com/policy/policy/pc/appUseTerms' }],
+          },
+        ],
+      },
+    ],
+    caveat: '상용 설비가 있다는 것과 편의점에 설치된 실적은 서로 다른 근거입니다. Hatco·JORDÃO 제품이 국내 CU에 설치되었다는 뜻이 아닙니다. 세븐일레븐 사례는 자사 상품이 아닌 이토요카도 온라인 슈퍼 주문의 시험 운영이고, 패밀리마트 사례는 택배 수령함으로 이 제안과 같은 양방향 외벽 매립 구조로 확인된 것은 아닙니다. 제조사 설명과 도입 목적은 독립적으로 측정한 혼잡 개선 효과가 아니며, 과거 사례의 현재 운영 여부는 확인하지 않았습니다.',
+    imageNote: '제3자 제품 사진은 게시 권한이 확인되지 않아 싣지 않았습니다. 모든 그림은 팀이 그린 개념도이며, 실물은 각 출처 링크에서 확인할 수 있습니다.',
+  },
+
+  /** 실현 조건 · 제약 */
+  conditions: {
+    title: '혼잡을 밖으로 옮기지 않으려면',
+    items: [
+      { title: '외벽 · 동선', text: '외벽 시공 가능 여부와 임대 조건, 피난 동선과 보행로 확보. 외부 대기열이 출입구와 보행로를 막지 않도록 떨어뜨려 배치.' },
+      { title: '냉장 관리', text: '주문별 보관시간과 온도 이상 감시. 냉장은 표시 보관조건에 맞는 도시락·유제품·샌드위치 등으로 한정.' },
+      { title: '직원 업무', text: '피킹·포장 부담이 계산 업무와 충돌하지 않도록 주문 준비량과 픽업 가능 시간을 조절.' },
+      { title: '미수령 · 점유', text: '미수령 시 회수와 품질 점검 절차. 보관함이 오래 점유되지 않도록 관리.' },
+      { title: '외부 환경 · 장애', text: '차양·방수·단열·결로 방지, 접근 가능한 조작부 높이, 우천과 전력·통신 장애 시 수동 복구.' },
+      { title: '취급 품목', text: '주류·담배는 초기 취급 대상에서 제외.' },
+    ],
+  },
+
   app: {
     title: '픽업 앱 프로토타입은 별도 제작 예정',
     text: '주문·결제·인증 화면은 이번 웹사이트에 포함하지 않습니다. 다음 단계에서 독립된 앱 목업으로 제작해 시연합니다.',
   },
-  note: '서비스 제안 · 실제 운영 중인 CU 서비스가 아님',
-  diagramNote: '임시 개념 도식 · 보관칸 개수·치수·위치 미확정',
+  note: '서비스 제안 · 실제 운영 중인 CU 서비스가 아님 · 앱·POS 연동은 개념 제안',
 }
 
 /* ------------------------------------------------------------------ */
@@ -360,7 +532,7 @@ export const impact = {
   body: '계산 지점을 늘리고, 구매 동선을 분리하며, 상품 보충 작업을 간소화합니다.',
   logic: [
     { no: '01', name: 'Space Flow', verb: '공급을 늘린다', text: '계산 처리 지점을 늘려 동시에 결제를 시작할 수 있게 합니다.' },
-    { no: '02', name: 'Pickup Wall', verb: '수요를 나눈다', text: '사전 주문 고객을 점내 구매·결제 동선 밖으로 분산합니다.' },
+    { no: '02', name: 'Pickup Wall', verb: '수요를 나눈다', text: '사전 주문 고객과 배달기사의 수령을 매장 밖으로 분리합니다.' },
     { no: '03', name: 'QuickShelf', verb: '충돌을 줄인다', text: '직원 보충 작업과 고객 통행이 겹치는 시간을 줄입니다.' },
   ],
   compare: {
@@ -369,13 +541,13 @@ export const impact = {
     rows: [
       { topic: '계산', before: '적은 계산 지점에 대기열이 몰림', after: '결제 지점 확대 · 배치 예시 2 → 5' },
       { topic: '조리', before: '점내에서 구매 동선과 교차', after: '결제 후 라운지 쪽에서 조리' },
-      { topic: '구매', before: '모든 고객이 입장·탐색·대기', after: '사전 주문 고객은 벽면에서 수령' },
+      { topic: '수령', before: '사전 주문 고객·배달기사도 입장해 계산대 주변 대기', after: '외벽 Pickup Wall에서 매장 밖 수령' },
       { topic: '진열', before: '낱개 보충 작업이 통로 점유', after: '상자 단위 서랍 교체' },
     ],
   },
   effects: [
     { title: '대기열 완화 가능성', text: '동시에 결제를 시작할 수 있는 지점이 늘어납니다.' },
-    { title: '점내 유입 분산', text: '사전 주문 고객은 매장에 들어오지 않고 수령할 수 있습니다.' },
+    { title: '점내 유입 분산', text: '사전 주문 고객과 배달기사는 매장에 들어오지 않고 수령할 수 있습니다.' },
     { title: '진열 작업 효율 개선', text: '낱개 보충 대신 상자 단위 교체로 작업을 단순화합니다.' },
   ],
   effectsNote: '아직 운영하지 않은 개선안입니다. 수치 대신 기대 효과와 검증 계획으로 표시합니다.',
