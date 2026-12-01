@@ -22,9 +22,9 @@ export function QuickShelf() {
           aside={<p className="qs__scope">{quickShelf.scope}</p>}
         />
 
-        {/* QS-01 fixed board */}
+        {/* QS-03 main board */}
         <div className="qs__board" data-reveal>
-          <Figure asset={assets.quickshelfBoard} />
+          <Figure asset={assets.quickshelfDarkBoard} />
         </div>
 
         {/* 3 structure points */}
@@ -37,6 +37,11 @@ export function QuickShelf() {
             </li>
           ))}
         </ol>
+
+        {/* QS-01 earlier fixed board */}
+        <div className="qs__board" data-reveal>
+          <Figure asset={assets.quickshelfBoard} />
+        </div>
 
         {/* telescopic development */}
         <div className="qs__tele">

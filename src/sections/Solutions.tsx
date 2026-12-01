@@ -12,7 +12,7 @@ function Visual({ k }: { k: ProposalKey }) {
       </div>
     )
   }
-  const a = k === 'space-flow' ? assets.checkoutBoard : assets.quickshelfBoard
+  const a = k === 'space-flow' ? assets.checkoutBoard : assets.quickshelfDarkBoard
   return <img src={a.src!} alt="" width={a.width} height={a.height} loading="lazy" decoding="async" />
 }
 

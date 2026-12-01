@@ -85,6 +85,17 @@ export const assets = {
     status: 'concept',
     note: '고정형 초기 콘셉트 · 앞뒤 신축 구조는 이 보드에 포함되지 않음',
   },
+  /** QS-03 — QuickShelf 다크 테마 시안 보드 (팀 제작, 2026-12-01) */
+  quickshelfDarkBoard: {
+    id: 'QS-03',
+    src: '/assets/quickshelf-dark-board.webp',
+    width: 1536,
+    height: 1024,
+    alt: 'QuickShelf 다크 테마 시안 보드. 유제품 냉장 진열대에 끼운 상자, 모서리 적재 기둥·U자형 전면·하단 금속 슬라이드 레일 구조 상세, 다단 적재와 단면 구조, 물류센터 적재부터 매장 배송·트레이 교체·진열·회수까지 다섯 단계 운영 시나리오와 기대 효과.',
+    caption: 'QuickShelf — 배송부터 진열까지, 유제품은 한 번에',
+    status: 'concept',
+    note: '팀 제작 시안 · 매장 적용 가정 이미지 · 보드 속 치수(W320·D560·H120 mm)와 효과 수치는 현장 검증 전 시안 표기',
+  },
   /** PH-01 — 현장 사진 (미확보) */
   sitePhoto: {
     id: 'PH-01',

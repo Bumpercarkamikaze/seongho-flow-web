@@ -111,7 +111,8 @@ Cloudflare Pages는 최상위 `404.html`이 없으면 모든 경로에 `index.ht
 | SF-04 | 미확보 → 코드 도식(`HeroPlan`) 대체 | Hero | `src`를 채우면 도식 대신 조감도 이미지 표시 |
 | SF-01 | 확보 (`checkout-redesign.webp`) | Space Flow | — |
 | SF-02 | 확보 (`lounge_cooking_plan.webp`) | Space Flow | — |
-| QS-01 | 확보 (`QuickShelf-Design-Board.webp`) | QuickShelf | — |
+| QS-01 | 확보 (`QuickShelf-Design-Board.webp`) | QuickShelf (구조 포인트 아래) | — |
+| QS-03 | 확보 (`quickshelf-dark-board.webp`) | QuickShelf 대표 시안 · 홈 개요 카드 | — |
 | PH-01 | 미확보 | Problem 하단 | 현장 사진 표시 |
 | PW-01 | 미확보 | Pickup Wall 하단 | 외관 콘셉트 표시 |
 | QS-02 | 미확보 | QuickShelf 하단 | 텔레스코픽 상세 보드 표시 |
