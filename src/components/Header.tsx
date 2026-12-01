@@ -75,7 +75,7 @@ export function Header() {
       className={`header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
       style={{ '--progress': progress } as CSSProperties}
     >
-      <div className="container container--wide header__inner">
+      <div className="container header__inner">
         <a href="#top" className="header__brand" onClick={() => setOpen(false)}>
           {site.name}
         </a>
