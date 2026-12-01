@@ -2,31 +2,38 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { LightboxProvider } from './components/Lightbox'
 import { useReveal } from './components/useReveal'
-import { Hero } from './sections/Hero'
-import { Problem } from './sections/Problem'
-import { SpaceFlow } from './sections/SpaceFlow'
-import { PickupWall } from './sections/PickupWall'
-import { QuickShelf } from './sections/QuickShelf'
-import { Impact } from './sections/Impact'
+import { RouterProvider, useRouter } from './router'
+import { proposals } from './content/project'
+import { Home } from './pages/Home'
+import { NotFound, ProposalPage } from './pages/ProposalPage'
 
-export default function App() {
-  useReveal()
+function Routes() {
+  const { path } = useRouter()
+  useReveal(path)
+
+  const proposal = proposals.find((p) => p.path === path)
+  const page = path === '/' ? <Home /> : proposal ? <ProposalPage k={proposal.key} /> : <NotFound />
 
   return (
-    <LightboxProvider>
+    <>
       <a className="skip-link" href="#main">
         본문으로 건너뛰기
       </a>
       <Header />
-      <main id="main">
-        <Hero />
-        <Problem />
-        <SpaceFlow />
-        <PickupWall />
-        <QuickShelf />
-        <Impact />
+      <main id="main" key={path}>
+        {page}
       </main>
       <Footer />
-    </LightboxProvider>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <LightboxProvider>
+        <Routes />
+      </LightboxProvider>
+    </RouterProvider>
   )
 }

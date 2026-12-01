@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { nav, site } from '../content/project'
+import { Link, useRouter } from '../router'
+
+/** 홈에서 스크롤 위치로 강조할 섹션 (상세 페이지는 경로로 강조) */
+const HOME_SECTIONS = ['problem', 'solutions', 'impact']
 
 export function Header() {
+  const { path } = useRouter()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState<string | null>(null)
+  const [homeActive, setHomeActive] = useState<string | null>(null)
   const [progress, setProgress] = useState(0)
   const menuBtn = useRef<HTMLButtonElement>(null)
 
@@ -26,30 +31,26 @@ export function Header() {
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [])
+  }, [path])
 
-  // 현재 섹션 표시
+  // 홈: 현재 보이는 섹션 표시
   useEffect(() => {
-    const sections = nav.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[]
+    setHomeActive(null)
+    if (path !== '/') return
+    const sections = HOME_SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    const top = document.getElementById('top')
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
+          if (e.isIntersecting) setHomeActive(e.target.id === 'top' ? null : e.target.id)
         })
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )
     sections.forEach((s) => io.observe(s))
-    const top = document.getElementById('top')
-    const ioTop = new IntersectionObserver(([e]) => e.isIntersecting && setActive(null), {
-      rootMargin: '-45% 0px -50% 0px',
-    })
-    if (top) ioTop.observe(top)
-    return () => {
-      io.disconnect()
-      ioTop.disconnect()
-    }
-  }, [])
+    if (top) io.observe(top)
+    return () => io.disconnect()
+  }, [path])
 
   // 모바일 메뉴: ESC로 닫기, 넓은 화면으로 바뀌면 닫기
   useEffect(() => {
@@ -70,15 +71,17 @@ export function Header() {
     }
   }, [open])
 
+  const isActive = (item: (typeof nav)[number]) => (path === '/' ? homeActive === item.id : item.href === path)
+
   return (
     <header
       className={`header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
       style={{ '--progress': progress } as CSSProperties}
     >
       <div className="container header__inner">
-        <a href="#top" className="header__brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
           {site.name}
-        </a>
+        </Link>
         <button
           ref={menuBtn}
           type="button"
@@ -90,19 +93,22 @@ export function Header() {
           <span className="header__menu-icon" aria-hidden="true" />
           <span className="sr-only">{open ? '메뉴 닫기' : '메뉴 열기'}</span>
         </button>
-        <nav id="site-nav" className="header__nav" aria-label="섹션 이동">
-          {nav.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`header__link${active === item.id ? ' is-active' : ''}`}
-              aria-current={active === item.id ? 'true' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              <span>{item.label}</span>
-              <span className="header__link-en">{item.en}</span>
-            </a>
-          ))}
+        <nav id="site-nav" className="header__nav" aria-label="사이트 메뉴">
+          {nav.map((item) => {
+            const active = isActive(item)
+            return (
+              <Link
+                key={item.id}
+                to={item.href}
+                className={`header__link${active ? ' is-active' : ''}`}
+                aria-current={active ? (item.href.startsWith('/#') ? 'true' : 'page') : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <span>{item.label}</span>
+                <span className="header__link-en">{item.en}</span>
+              </Link>
+            )
+          })}
         </nav>
       </div>
       <span className="header__progress" aria-hidden="true" />

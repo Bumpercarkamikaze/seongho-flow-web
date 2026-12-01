@@ -30,6 +30,7 @@ export function PickupWall() {
     <section id="pickup-wall" className="section pw" aria-labelledby="pickup-wall-title">
       <div className="container">
         <SectionIntro
+          as="h1"
           id="pickup-wall"
           no={p.no}
           eyebrow={`${p.eyebrow} · ${p.subtitle}`}

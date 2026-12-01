@@ -13,6 +13,7 @@ export function QuickShelf() {
     <section id="quickshelf" className="section qs" aria-labelledby="quickshelf-title">
       <div className="container">
         <SectionIntro
+          as="h1"
           id="quickshelf"
           no={quickShelf.no}
           eyebrow={quickShelf.eyebrow}

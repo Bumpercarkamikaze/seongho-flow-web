@@ -1,8 +1,9 @@
 /**
  * Pickup Wall 양방향 개념 단면 — PW-02 시안 확보 전 임시 도식.
  * 한 열을 자른 단면: 위 두 칸 상온, 아래 두 칸 냉장.
- * 직원: 매장 안 후면 도어로 투입 / 고객·배달기사: 매장 밖 전면에서 QR·PIN 인증 후 수령.
- * 두 문은 인터록으로 동시에 열리지 않는다. 칸 수·치수·위치 미확정, 비축척.
+ * 위치: 기존 계산대와 맞닿은 라운지 쪽 벽 (사용자 확정 2026-12-01).
+ * 직원: 매장 안 후면 도어로 투입 / 고객·배달기사: 라운지 쪽 전면에서 QR·PIN 인증 후 수령.
+ * 두 문은 인터록으로 동시에 열리지 않는다. 칸 수·치수 미확정, 비축척.
  */
 function Person({ x, tone }: { x: number; tone: 'ink' | 'accent' }) {
   const fill = tone === 'accent' ? 'var(--accent)' : 'var(--ink-2)'
@@ -29,9 +30,9 @@ export function PickupSection() {
     <svg className="dg" viewBox="0 0 1000 480" role="img" aria-labelledby="pw-sec-title pw-sec-desc">
       <title id="pw-sec-title">Pickup Wall 양방향 개념 단면</title>
       <desc id="pw-sec-desc">
-        왼쪽은 매장 안 직원 영역, 가운데는 외벽에 매립한 보관함 한 열의 단면, 오른쪽은 매장 밖 고객 수령 영역. 위 두 칸은
+        왼쪽은 매장 안 직원 영역, 가운데는 편의점과 라운지 사이 벽에 매립한 보관함 한 열의 단면, 오른쪽은 라운지 쪽 고객 수령 영역. 위 두 칸은
         상온, 아래 두 칸은 냉장이다. 직원은 포장 작업대에서 준비한 상품을 뒤쪽 문으로 넣고, 고객이나 배달기사는 벽 바깥
-        인증부에서 QR 또는 일회용 PIN으로 인증하면 해당 칸의 LED가 켜지고 앞쪽 문이 열린다. 두 문은 동시에 열리지 않는다.
+        라운지 쪽 인증부에서 QR 또는 일회용 PIN으로 인증하면 해당 칸의 LED가 켜지고 앞쪽 문이 열린다. 두 문은 동시에 열리지 않는다.
       </desc>
       <defs>
         <marker id="pw-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -51,14 +52,11 @@ export function PickupSection() {
         매장 안 · 직원 영역
       </text>
       <text className="t-accent" x="940" y="44" textAnchor="end" style={{ fontSize: 16 }}>
-        매장 밖 · 외부 픽업존
+        라운지 · 픽업존
       </text>
 
       {/* ground */}
       <line className="wall-soft" x1="40" y1="400" x2="960" y2="400" />
-
-      {/* canopy (outside) */}
-      <rect x={WALL_X + WALL_W} y="66" width="90" height="7" rx="2" fill="var(--ink-2)" opacity="0.6" />
 
       {/* wall body */}
       <rect x={WALL_X} y="60" width={WALL_W} height="340" fill="var(--bg-raise-2)" stroke="var(--ink-2)" strokeWidth="2" />
@@ -109,9 +107,6 @@ export function PickupSection() {
       <text className="t-sub" x="568" y="326">
         QR · 일회용 PIN 인증부
       </text>
-      <text className="t-sub" x="644" y="80">
-        차양
-      </text>
 
       {/* staff side */}
       <rect className="fixture" x="100" y="300" width="160" height="12" rx="2" />
@@ -142,7 +137,7 @@ export function PickupSection() {
 
       {/* interlock + wall label */}
       <text className="t-strong" x="500" y="428" textAnchor="middle" style={{ fontSize: 13 }}>
-        외벽 매립 보관함
+        라운지 쪽 벽 매립 보관함
       </text>
       <text className="t-sub" x="500" y="452" textAnchor="middle">
         인터록 · 두 문은 동시에 열리지 않음

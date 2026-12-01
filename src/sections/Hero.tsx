@@ -1,5 +1,6 @@
-import { assets, hero, site } from '../content/project'
+import { assets, hero, proposals, site } from '../content/project'
 import { Figure } from '../components/Figure'
+import { Link } from '../router'
 import { delay } from '../components/SectionIntro'
 import { HeroPlan } from '../diagrams/HeroPlan'
 
@@ -39,13 +40,17 @@ export function Hero() {
             <>
               <HeroPlan />
               <ul className="hero__legend">
-                {hero.legend.map((item) => (
-                  <li key={item.no} className="hero__legend-item">
-                    <span className="hero__legend-no" style={item.no === '03' ? { color: 'var(--qs)' } : undefined}>
-                      {item.no}
-                    </span>
-                    <span className="hero__legend-name">{item.name}</span>
-                    <span className="hero__legend-text">{item.text}</span>
+                {hero.legend.map((item, i) => (
+                  <li key={item.no}>
+                    <Link to={proposals[i].path} className="hero__legend-item">
+                      <span className="hero__legend-no" style={item.no === '03' ? { color: 'var(--qs)' } : undefined}>
+                        {item.no}
+                      </span>
+                      <span className="hero__legend-name">
+                        {item.name} <span className="hero__legend-arrow" aria-hidden="true">→</span>
+                      </span>
+                      <span className="hero__legend-text">{item.text}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>

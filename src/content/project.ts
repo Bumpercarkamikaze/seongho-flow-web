@@ -105,7 +105,7 @@ export const assets = {
     alt: '편의점 외관 한쪽 벽에 매립된 Pickup Wall 외관 콘셉트',
     caption: 'Pickup Wall 외관 콘셉트',
     status: 'placeholder',
-    requirement: '매장 유리창·출입구와 조화되는 외벽 매립형. 전면 도어와 QR 인증부가 보이도록. 독립형 택배함처럼 보이지 않게. src를 채우면 섹션의 코드 입면도 대신 표시된다.',
+    requirement: '라운지에서 본 편의점 벽면에 매립된 모습. 전면 도어와 QR 인증부가 보이도록. 독립형 택배함처럼 보이지 않게. src를 채우면 섹션의 코드 입면도 대신 표시된다.',
   },
   /** QS-02 — QuickShelf 앞뒤 텔레스코픽 상세 보드 (미확보) */
   quickshelfTelescopic: {
@@ -131,13 +131,72 @@ export const site = {
   team: null as null | { name: string; members: string[] },
 }
 
+/** 헤더 메뉴. href가 '/#…'이면 홈의 섹션, 그 외는 상세 페이지 */
 export const nav = [
-  { id: 'problem', label: '문제', en: 'Problem' },
-  { id: 'space-flow', label: '공간 개선', en: 'Space Flow' },
-  { id: 'pickup-wall', label: '픽업', en: 'Pickup Wall' },
-  { id: 'quickshelf', label: '진열', en: 'QuickShelf' },
-  { id: 'impact', label: '기대 효과', en: 'Impact' },
+  { id: 'problem', href: '/#problem', label: '문제', en: 'Problem' },
+  { id: 'space-flow', href: '/space-flow', label: '공간 개선', en: '01 Space Flow' },
+  { id: 'pickup-wall', href: '/pickup-wall', label: '픽업', en: '02 Pickup Wall' },
+  { id: 'quickshelf', href: '/quickshelf', label: '진열', en: '03 QuickShelf' },
+  { id: 'impact', href: '/#impact', label: '기대 효과', en: 'Impact' },
 ] as const
+
+/* ------------------------------------------------------------------ */
+/* 개선안 목록 — 홈 개요(Solutions)와 상세 페이지가 함께 사용                */
+/* 순서: 01 조리대 외부 배치(Space Flow) → 02 Pickup Wall → 03 QuickShelf  */
+/* ------------------------------------------------------------------ */
+
+export type ProposalKey = 'space-flow' | 'pickup-wall' | 'quickshelf'
+
+export const proposals: {
+  key: ProposalKey
+  path: string
+  no: string
+  name: string
+  kicker: string
+  title: string[]
+  summary: string
+  points: string[]
+  pointsNote?: string
+}[] = [
+  {
+    key: 'space-flow',
+    path: '/space-flow',
+    no: '01',
+    name: 'Space Flow',
+    kicker: '조리대 외부 배치 · 무인계산대 증설',
+    title: ['조리대를 옮기고,', '계산 지점을 늘리다.'],
+    summary: '점내 온수기와 전자레인지를 라운지 쪽으로 옮기고, 비워진 벽면에 이미 CU에서 쓰는 무인계산대를 추가합니다.',
+    points: ['동시에 결제를 시작할 수 있는 인원 2명 → 5명', '새 계산대 개발이 아닌 기존 CU 무인계산대 활용', '결제 후 라운지 쪽 조리대에서 준비 · 조리 · 수령'],
+    pointsNote: '2 → 5는 기존 2대 + 3대 추가, 모든 지점이 비어 있고 1대당 1명일 때의 배치 가정',
+  },
+  {
+    key: 'pickup-wall',
+    path: '/pickup-wall',
+    no: '02',
+    name: 'Pickup Wall',
+    kicker: '라운지 쪽 벽 · 양방향 픽업',
+    title: ['매장 밖에서 받으면,', '매장 안은 덜 붐빈다.'],
+    summary: '편의점과 라운지 사이 벽에 양방향 보관함을 둡니다. 미리 주문한 고객과 배달기사는 매장에 들어오지 않고 라운지 쪽에서 상품을 받습니다.',
+    points: ['직원은 매장 안에서 넣고, 고객은 라운지에서 꺼낸다', '12칸 · 상온 6 / 냉장 6 (초기 콘셉트 제안값)', '택배함이 아닌 수령 동선의 분리'],
+  },
+  {
+    key: 'quickshelf',
+    path: '/quickshelf',
+    no: '03',
+    name: 'QuickShelf',
+    kicker: '유제품 물류 · 진열 통합',
+    title: ['배송 상자가 그대로', '진열 서랍이 된다.'],
+    summary: '유제품을 배송 용기에 정렬해 운송하고, 냉장 진열대의 레일에 용기째 끼워 교체합니다. 낱개로 옮겨 담는 보충 작업을 줄입니다.',
+    points: ['네 모서리 적재 지지 · 상품명을 드러내는 낮은 앞턱', '하단 금속 레일 · 앞뒤 텔레스코픽 발전안', '음료가 아닌 유제품 냉장 진열대용'],
+  },
+]
+
+export const solutions = {
+  eyebrow: 'Solutions',
+  title: ['세 가지 개선안.'],
+  lead: '계산 지점을 늘리고, 수령 동선을 분리하고, 진열 작업을 줄입니다. 각 개선안의 설계와 검증 계획은 상세 페이지에서 볼 수 있습니다.',
+  cta: '자세히 보기',
+}
 
 /* ------------------------------------------------------------------ */
 /* S00 Hero                                                            */
@@ -146,14 +205,14 @@ export const nav = [
 export const hero = {
   title: ['편의점의 흐름을', '다시 설계하다.'],
   body: '성호관 편의점의 계산, 구매, 진열 동선을 재구성해 더 쾌적한 공간을 제안합니다.',
-  ctaPrimary: { label: '개선안 살펴보기', href: '#space-flow' },
+  ctaPrimary: { label: '개선안 살펴보기', href: '#solutions' },
   ctaSecondary: { label: '문제부터 보기', href: '#problem' },
   legend: [
     { no: '01', name: 'Space Flow', text: '조리대를 라운지 쪽으로 옮기고, 그 자리에 기존 CU 무인계산대를 증설' },
-    { no: '02', name: 'Pickup Wall', text: '사전 주문 고객·배달기사가 출입구 인근 외벽에서 수령 · 위치 검토 중' },
+    { no: '02', name: 'Pickup Wall', text: '편의점과 라운지 사이 벽에서 사전 주문 상품을 매장 밖 수령' },
     { no: '03', name: 'QuickShelf', text: '배송 상자를 그대로 유제품 냉장 진열 서랍으로 · 위치 예시' },
   ],
-  diagramNote: '개념 도식 · 비축척 · 실제 배치는 현장 실측 후 확정',
+  diagramNote: '개념 도식 · 비축척 · 계산대 대수·조리대 위치·냉장 진열대 위치는 현장 실측 후 확정',
 }
 
 /* ------------------------------------------------------------------ */
@@ -265,9 +324,11 @@ export const spaceFlow = {
 export const pickupWall = {
   eyebrow: 'Pickup Wall',
   no: '02',
-  subtitle: '외벽 일체형 무인 픽업 시스템',
+  subtitle: '벽체 일체형 무인 픽업 시스템',
   title: ['매장 밖에서 받으면,', '매장 안은 덜 붐빈다.'],
-  body: '편의점 출입구 인근 외벽의 일부를 양방향 보관함으로 바꿉니다. 미리 주문·결제한 고객과 배달기사는 매장에 들어오지 않고 밖에서 상품을 받습니다. 일반 구매 고객과 수령 고객의 동선을 나누는 서비스 디자인입니다.',
+  body: '편의점과 학생 라운지 사이 벽의 일부를 양방향 보관함으로 바꿉니다. 미리 주문·결제한 고객과 배달기사는 매장에 들어오지 않고 라운지 쪽에서 상품을 받습니다. 일반 구매 고객과 수령 고객의 동선을 나누는 서비스 디자인입니다.',
+  /** 위치 — 사용자 확정 (2026-12-01): 원본 배치도 기준 라운지 쪽 벽 */
+  location: '원본 배치도 기준, 기존 계산대와 맞닿은 라운지 쪽 벽',
   notThis: '택배함 설치나 무인 편의점 제안이 아닙니다.',
 
   /** 다른 두 개선안과의 역할 구분 */
@@ -277,18 +338,19 @@ export const pickupWall = {
     { no: '03', name: 'QuickShelf', text: '진열·재고 작업을 줄인다' },
   ],
 
-  /** 메인 비주얼 — 외벽 정면 (PW-01 확보 전 코드 도식) */
+  /** 메인 비주얼 — 라운지에서 본 벽면 (PW-01 확보 전 코드 도식) */
   elevation: {
     labels: {
       ambient: '상온 6칸',
       chilled: '냉장 6칸',
       led: '상태 LED',
       auth: 'QR · 일회용 PIN 인증',
-      canopy: '차양',
-      gap: '출입구와 이격',
-      zone: '외부 픽업존',
+      front: '전면 도어 · 고객용',
+      gap: '좌석과 이격',
+      zone: '라운지 쪽 픽업존',
+      seats: '라운지 좌석',
     },
-    note: '개념 입면 · 건물 실측 없음 · 비축척 · 간판·외관은 예시',
+    note: '라운지에서 본 개념 입면 · 실측 없음 · 비축척 · 벽 마감과 좌석은 예시',
   },
 
   /** 혼잡 전후 비교 — 같은 평면, 같은 방문객 가정 */
@@ -301,7 +363,7 @@ export const pickupWall = {
     },
     after: {
       label: '변경 후',
-      summary: '일반 고객만 점내 구매 동선을 이용합니다. 사전 주문 고객과 배달기사는 외부 픽업존에서 수령하고, 직원은 매장 안에서 보관함 뒷면으로 상품을 넣습니다.',
+      summary: '일반 고객만 점내 구매 동선을 이용합니다. 사전 주문 고객과 배달기사는 매장 출입구 대신 라운지 쪽 픽업존에서 수령하고, 직원은 계산대 옆 작업대에서 보관함 뒷면으로 상품을 넣습니다.',
     },
     legend: {
       general: '일반 구매 고객',
@@ -310,7 +372,7 @@ export const pickupWall = {
       staff: '직원 투입 동선',
       overlap: '결제·수령 업무 중첩',
     },
-    note: '개념 평면 · 비축척 · 설치 위치 미정 · 인원은 설명을 위한 예시',
+    note: '개념 평면 · 비축척 · 원본 배치도의 라운지–편의점 배치를 따름 · 인원은 설명을 위한 예시',
   },
 
   /** 디자인 시안 (상세) */
@@ -329,10 +391,10 @@ export const pickupWall = {
       { k: '구성', v: '12칸 · 상온 6 / 냉장 6' },
       { k: '크기', v: '약 W 1,500 × H 1,900 × D 550–700 mm' },
       { k: '냉동', v: '확장 옵션' },
-      { k: '설치', v: '계산대·포장 작업대와 가까운 비구조 외벽 또는 유리창 구간 · 내력벽 철거 전제 없음' },
+      { k: '위치', v: '라운지 쪽 벽 · 기존 계산대·포장 작업대와 인접 · 비구조 벽체 여부 확인 필요, 내력벽 철거 전제 없음' },
     ],
     specNote: '초기 콘셉트 제안값입니다. 실제 치수와 모듈 구성은 현장 실측, 상품 크기, 냉장 장치·통풍 공간, 수요에 따라 다시 설계합니다.',
-    sectionNote: '개념 단면 · 비축척 · 칸 수·치수·위치 미확정',
+    sectionNote: '개념 단면 · 비축척 · 칸 수·치수는 실측 후 확정',
   },
 
   /** 사용 흐름 (운영 시나리오) */
@@ -340,8 +402,8 @@ export const pickupWall = {
     {
       key: 'pickup',
       who: '사전 주문 고객 · 배달기사',
-      where: '매장 밖',
-      steps: ['기존 앱에서 주문·결제', '준비 완료 알림 수신', '외부 픽업존에서 QR·PIN 인증', '지정 칸 LED 점등 · 문 열림', '수령 후 문 닫기 · 완료'],
+      where: '라운지 쪽',
+      steps: ['기존 앱에서 주문·결제', '준비 완료 알림 수신', '라운지 쪽 픽업존에서 QR·PIN 인증', '지정 칸 LED 점등 · 문 열림', '수령 후 문 닫기 · 완료'],
     },
     {
       key: 'staff',
@@ -448,11 +510,11 @@ export const pickupWall = {
   conditions: {
     title: '혼잡을 밖으로 옮기지 않으려면',
     items: [
-      { title: '외벽 · 동선', text: '외벽 시공 가능 여부와 임대 조건, 피난 동선과 보행로 확보. 외부 대기열이 출입구와 보행로를 막지 않도록 떨어뜨려 배치.' },
+      { title: '벽체 · 라운지 동선', text: '라운지 쪽 벽의 구조(비구조 벽체 여부)와 시공 가능성, 학교 시설 승인. 픽업 대기가 라운지 좌석, 피난 동선, 라운지 조리대 이용 동선과 겹치지 않도록 배치.' },
       { title: '냉장 관리', text: '주문별 보관시간과 온도 이상 감시. 냉장은 표시 보관조건에 맞는 도시락·유제품·샌드위치 등으로 한정.' },
       { title: '직원 업무', text: '피킹·포장 부담이 계산 업무와 충돌하지 않도록 주문 준비량과 픽업 가능 시간을 조절.' },
       { title: '미수령 · 점유', text: '미수령 시 회수와 품질 점검 절차. 보관함이 오래 점유되지 않도록 관리.' },
-      { title: '외부 환경 · 장애', text: '차양·방수·단열·결로 방지, 접근 가능한 조작부 높이, 우천과 전력·통신 장애 시 수동 복구.' },
+      { title: '환경 · 장애', text: '라운지 환경에 맞는 방수·결로 대책, 휠체어 사용자도 닿는 조작부 높이, 전력·통신 장애 시 수동 복구.' },
       { title: '취급 품목', text: '주류·담배는 초기 취급 대상에서 제외.' },
     ],
   },
@@ -541,7 +603,7 @@ export const impact = {
     rows: [
       { topic: '계산', before: '적은 계산 지점에 대기열이 몰림', after: '결제 지점 확대 · 배치 예시 2 → 5' },
       { topic: '조리', before: '점내에서 구매 동선과 교차', after: '결제 후 라운지 쪽에서 조리' },
-      { topic: '수령', before: '사전 주문 고객·배달기사도 입장해 계산대 주변 대기', after: '외벽 Pickup Wall에서 매장 밖 수령' },
+      { topic: '수령', before: '사전 주문 고객·배달기사도 입장해 계산대 주변 대기', after: '라운지 쪽 Pickup Wall에서 매장 밖 수령' },
       { topic: '진열', before: '낱개 보충 작업이 통로 점유', after: '상자 단위 서랍 교체' },
     ],
   },

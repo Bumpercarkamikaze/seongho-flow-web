@@ -1,7 +1,10 @@
 import { useEffect, type RefObject } from 'react'
 
-/** [data-reveal] 요소가 화면에 들어오면 .is-visible을 붙인다. reduced-motion은 CSS에서 처리. */
-export function useReveal() {
+/**
+ * [data-reveal] 요소가 화면에 들어오면 .is-visible을 붙인다. reduced-motion은 CSS에서 처리.
+ * key(현재 경로)가 바뀌면 새 페이지의 요소를 다시 찾는다.
+ */
+export function useReveal(key: string) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
     if (!('IntersectionObserver' in window)) {
@@ -21,7 +24,7 @@ export function useReveal() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [key])
 }
 
 /** 요소가 처음 보일 때 한 번 콜백을 실행한다 (도식 애니메이션 시작용). */

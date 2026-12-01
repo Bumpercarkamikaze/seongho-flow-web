@@ -60,14 +60,28 @@ docs/                     기획 문서 (원본, 수정하지 않음)
 references/               원본 PDF·미리보기 — 빌드에 포함되지 않음
 public/assets/            웹에 게시하는 이미지 (검토된 것만)
 src/
-  content/project.ts      ★ 모든 카피 · 가정 표기 · 이미지 메타데이터
-  sections/               Hero, Problem, SpaceFlow, PickupWall, QuickShelf, Impact
+  content/project.ts      ★ 모든 카피 · 가정 표기 · 이미지 메타데이터 · 개선안 목록(proposals)
+  router.tsx              의존성 없는 최소 라우터 (History API) + Link
+  pages/                  Home(홈), ProposalPage(개선안 상세 + 이전/다음), NotFound
+  sections/               Hero, Problem, Solutions(개요), Impact · SpaceFlow, PickupWall, QuickShelf(상세)
   diagrams/               코드로 그린 개념 도식 (SVG)
   components/             Header, Footer, Figure(+플레이스홀더), Lightbox, SectionIntro
   styles/tokens.css       ★ 색상 · 서체 · 간격 토큰
   styles/global.css       레이아웃 · 컴포넌트 스타일
 HANDOFF.md                구현 범위 · 가정 · 미확보 에셋 · 검증 결과
 ```
+
+## 페이지 구성
+
+| 주소 | 내용 |
+|---|---|
+| `/` | 첫 화면 → 문제 → 세 가지 개선안 개요(`#solutions`, 각 상세로 링크) → 기대 효과(`#impact`) |
+| `/space-flow` | 01 조리대 외부 배치 · 무인계산대 증설 상세 |
+| `/pickup-wall` | 02 Pickup Wall 상세 |
+| `/quickshelf` | 03 QuickShelf 상세 |
+
+상세 페이지 하단에 이전/다음 개선안 링크가 있어 01 → 02 → 03 순서로 발표할 수 있다.
+Cloudflare Pages는 최상위 `404.html`이 없으면 모든 경로에 `index.html`을 돌려주므로(SPA 모드) 상세 주소로 바로 접속하거나 새로고침해도 동작한다. **`public/404.html`을 추가하지 말 것.**
 
 ## 콘텐츠 수정하기
 
@@ -80,6 +94,7 @@ HANDOFF.md                구현 범위 · 가정 · 미확보 에셋 · 검증 
 | 픽업 고객/직원 흐름 | `pickupWall.customerFlow`, `pickupWall.staffFlow` |
 | QuickShelf 8/10/12팩 예시 | `quickShelf.telescopic.modes` |
 | 헤더 메뉴 | `nav` |
+| 홈 개요의 개선안 요약 · 순서 | `proposals`, `solutions` |
 | 팀명·팀원 (확정 후) | `site.team` — `null`이면 표시되지 않음 |
 | 푸터 고지 문구 | `footer` |
 

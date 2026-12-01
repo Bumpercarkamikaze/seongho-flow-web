@@ -29,6 +29,7 @@ export function SpaceFlow() {
     <section id="space-flow" className="section" aria-labelledby="space-flow-title">
       <div className="container">
         <SectionIntro
+          as="h1"
           id="space-flow"
           no={spaceFlow.no}
           eyebrow={spaceFlow.eyebrow}
