@@ -17,6 +17,7 @@ export function Footer() {
           )}
           <p className="footer__disclaimer">{footer.disclaimer}</p>
           <p className="small">{footer.sources}</p>
+          <p className="footer__note">{footer.colorNote}</p>
         </div>
       </div>
     </footer>

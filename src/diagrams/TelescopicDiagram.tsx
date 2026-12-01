@@ -67,10 +67,10 @@ export function TelescopicDiagram({ mode }: { mode: TeleMode }) {
 
       {/* sliders (under base) */}
       <g className="anim" style={{ transform: `translateX(${rearShift}px)` }}>
-        <rect x={X0 + 90} y={Y0 + 4} width="210" height={H - 8} rx="3" fill="rgba(169, 156, 255, 0.28)" stroke="var(--qs)" strokeWidth="1.5" />
+        <rect x={X0 + 90} y={Y0 + 4} width="210" height={H - 8} rx="3" fill="rgba(192, 132, 252, 0.26)" stroke="var(--qs)" strokeWidth="1.5" />
       </g>
       <g className="anim" style={{ transform: `translateX(${frontShift}px)` }}>
-        <rect x={X0} y={Y0 + 4} width="150" height={H - 8} rx="3" fill="rgba(169, 156, 255, 0.28)" stroke="var(--qs)" strokeWidth="1.5" />
+        <rect x={X0} y={Y0 + 4} width="150" height={H - 8} rx="3" fill="rgba(192, 132, 252, 0.26)" stroke="var(--qs)" strokeWidth="1.5" />
       </g>
 
       {/* base body */}

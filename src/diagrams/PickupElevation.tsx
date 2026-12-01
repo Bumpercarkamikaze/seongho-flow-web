@@ -122,8 +122,8 @@ export function PickupElevation() {
         { y: CELLS_Y + 3 * CELL_H, from: UX + UW, text: L.front },
       ].map((c) => (
         <g key={c.text}>
-          <line x1={c.from} y1={c.y} x2="976" y2={c.y} stroke="var(--faint)" strokeWidth="1" />
-          <circle cx={c.from} cy={c.y} r="2.5" fill="var(--faint)" />
+          <line x1={c.from} y1={c.y} x2="976" y2={c.y} stroke="var(--signal)" strokeWidth="1.25" />
+          <circle cx={c.from} cy={c.y} r="3" fill="var(--signal)" />
           <text className={c.accent ? 't-accent' : 't-strong'} x="984" y={c.y + 5} style={{ fontSize: 14 }}>
             {c.text}
           </text>

@@ -41,7 +41,7 @@ export function PickupFlowPlan({ state }: { state: PickupState }) {
       {/* floors */}
       <rect className="floor" x="40" y="40" width="340" height="380" />
       <rect className="floor" x="380" y="40" width="580" height="380" />
-      <rect x="40" y="440" width="920" height="110" fill="rgba(232,240,236,0.03)" />
+      <rect x="40" y="440" width="920" height="110" fill="rgba(245,245,247,0.03)" />
 
       {/* walls */}
       <path className="wall" d="M120 420 H40 V40 H380" />

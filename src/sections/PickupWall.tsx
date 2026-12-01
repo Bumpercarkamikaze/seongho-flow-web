@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '../components/Icon'
 import { useRef, useState } from 'react'
 import { assets, pickupWall } from '../content/project'
 import { Figure } from '../components/Figure'
@@ -197,6 +198,9 @@ export function PickupWall() {
             <ul>
               {p.effects.map((e) => (
                 <li key={e.title} className="effect">
+                  <span className="effect__icon">
+                    <Icon name={e.icon as IconName} />
+                  </span>
                   <span className="effect__title">{e.title}</span>
                   <span className="small">{e.text}</span>
                 </li>

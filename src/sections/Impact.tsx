@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '../components/Icon'
 import { impact } from '../content/project'
 import { SectionIntro, delay } from '../components/SectionIntro'
 
@@ -48,6 +49,9 @@ export function Impact() {
             <ul>
               {impact.effects.map((e) => (
                 <li key={e.title} className="effect">
+                  <span className="effect__icon">
+                    <Icon name={e.icon as IconName} />
+                  </span>
                   <span className="effect__title">{e.title}</span>
                   <span className="small">{e.text}</span>
                 </li>
