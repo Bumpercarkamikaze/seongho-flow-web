@@ -2,7 +2,8 @@
 
 - 작성일: 2026-12-01
 - 작성: Claude (구현 + 1차 검수)
-- 저장소 상태: git 미초기화 (커밋 기록 없음)
+- 저장소: https://github.com/Bumpercarkamikaze/seongho-flow-web
+- 사이트: https://seongho-flow-web.pages.dev
 
 ## 1. 구현 범위
 
@@ -67,11 +68,21 @@ WEBSITE_SPEC §2의 6개 본문 섹션 + 푸터를 하나의 페이지로 구현
 
 미확인: 768px 태블릿·1920px 발표 화면 실기기, Safari/Firefox, 실제 프로젝터 대비, 스크린리더 실사용, reduced-motion 실제 OS 설정 테스트(CSS로만 대응).
 
-## 6. 다음 검수 과제
+## 6. 배포 기록
+
+| 날짜 | 내용 |
+|---|---|
+| 2026-12-01 | GitHub 공개 저장소 생성 `Bumpercarkamikaze/seongho-flow-web` (사용자 결정: Public) |
+| 2026-12-01 | Cloudflare Pages 프로젝트 `seongho-flow-web` 생성, production 배포 → https://seongho-flow-web.pages.dev (커밋 `cee8ef6`). 사용자가 보드 3장 포함 공개 배포를 승인. 배포 후 HTML·보드 3장·favicon 200 응답, 브라우저 렌더링·콘솔 오류 없음 확인 |
+
+- 배포 방식은 wrangler 직접 업로드다. GitHub에 push해도 사이트는 자동으로 바뀌지 않는다 (README "배포" 참고).
+- 같은 Cloudflare 계정의 기존 `mini-chat` Pages 프로젝트는 건드리지 않았다.
+
+## 7. 다음 검수 과제
 
 1. 팀 확인: 다크 테마 최종 채택 여부, 섹션 카피, 팀명·팀원·과목 표기 (`site.team`)
 2. P0 자료: 현장 사진(PH-01), 기존 CU 무인계산대 사진·모델(PH-02) — 확보 후 표현 검토
 3. P1 시안: SF-04 조감도, PW-01/PW-02 픽업월, QS-02 텔레스코픽 보드 → `assets`에서 `src`만 채우면 반영
-4. 원본 보드 3개의 공개 게시 승인 및 출처 표기
+4. 원본 보드 3개의 출처 표기 문구 확정
 5. 1920px 발표 화면·프로젝터에서 리허설, 필요 시 글자 크기 토큰 조정
-6. git 초기화 후 커밋, Cloudflare Pages 연결 (README 참고)
+6. (선택) Cloudflare 대시보드에서 Git 연결로 바꿔 push 시 자동 배포

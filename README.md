@@ -30,16 +30,26 @@ npm run preview
 - `build` → 타입 검사 후 `dist/` 생성
 - `preview` → 빌드 결과를 로컬에서 확인 (발표 당일 네트워크 장애 대비용으로도 사용)
 
-## Cloudflare Pages 배포 설정
+## 배포 (Cloudflare Pages)
 
-| 항목 | 값 |
-|---|---|
-| Framework preset | Vite (또는 None) |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node 버전 | 20 이상 (로컬 검증: Node 24.11) |
+- 사이트: https://seongho-flow-web.pages.dev
+- 저장소: https://github.com/Bumpercarkamikaze/seongho-flow-web
+- 방식: wrangler로 `dist/`를 직접 업로드 (Git 자동 배포 미연결 — push만으로는 사이트가 바뀌지 않음)
 
-공개 배포는 팀 검수 후 진행한다 (WEBSITE_SPEC §6).
+수정 후 다시 배포하기 (Cloudflare 로그인 필요: `npx wrangler login`):
+
+```powershell
+npm run build
+```
+
+```powershell
+npx wrangler pages deploy dist --project-name seongho-flow-web --branch main
+```
+
+`--branch main`이 production 주소에 반영된다. 다른 브랜치 이름을 주면 미리보기 주소만 생긴다.
+wrangler 4.x는 Pages 프로젝트 생성 시 Workers로 위임하려다 실패할 수 있으며, 그때만 `--force`가 필요했다 (생성 1회). 배포 명령에는 붙이지 않는다.
+
+대시보드에서 Git 연결로 바꾸려면: Build command `npm run build`, Output `dist`, Node 20 이상.
 
 ## 폴더 구조
 
