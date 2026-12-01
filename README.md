@@ -34,9 +34,12 @@ npm run preview
 
 - 사이트: https://seongho-flow-web.pages.dev
 - 저장소: https://github.com/Bumpercarkamikaze/seongho-flow-web
-- 방식: wrangler로 `dist/`를 직접 업로드 (Git 자동 배포 미연결 — push만으로는 사이트가 바뀌지 않음)
+- 방식: **`main`에 push하면 자동 배포** — GitHub Actions(`.github/workflows/deploy.yml`)가 `npm ci` → `npm run build` → `wrangler pages deploy`를 실행한다. 약 30초.
+- 진행 상황: 저장소의 **Actions** 탭 (https://github.com/Bumpercarkamikaze/seongho-flow-web/actions). 실패하면 GitHub가 메일로 알려준다.
+- 수동 재배포: Actions 탭 → Deploy to Cloudflare Pages → **Run workflow**.
+- 필요한 저장소 Secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit 권한 토큰), `CLOUDFLARE_ACCOUNT_ID`. 토큰을 재발급하면 `gh secret set CLOUDFLARE_API_TOKEN --repo Bumpercarkamikaze/seongho-flow-web`로 다시 등록한다.
 
-수정 후 다시 배포하기 (Cloudflare 로그인 필요: `npx wrangler login`):
+로컬에서 바로 올려야 할 때 (Cloudflare 로그인 필요: `npx wrangler login`):
 
 ```powershell
 npm run build
@@ -47,9 +50,8 @@ npx wrangler pages deploy dist --project-name seongho-flow-web --branch main
 ```
 
 `--branch main`이 production 주소에 반영된다. 다른 브랜치 이름을 주면 미리보기 주소만 생긴다.
-wrangler 4.x는 Pages 프로젝트 생성 시 Workers로 위임하려다 실패할 수 있으며, 그때만 `--force`가 필요했다 (생성 1회). 배포 명령에는 붙이지 않는다.
 
-대시보드에서 Git 연결로 바꾸려면: Build command `npm run build`, Output `dist`, Node 20 이상.
+참고: 이 프로젝트는 직접 업로드(Direct Upload)로 만들어져 Cloudflare 대시보드의 Git 연결로는 바꿀 수 없다. 그래서 GitHub Actions로 자동 배포한다. wrangler 4.x는 Pages 프로젝트 생성 시 Workers로 위임하려다 실패할 수 있어 생성 1회에만 `--force`를 썼다. 배포 명령에는 붙이지 않는다.
 
 ## 폴더 구조
 

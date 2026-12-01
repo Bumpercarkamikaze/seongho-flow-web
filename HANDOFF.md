@@ -74,8 +74,9 @@ WEBSITE_SPEC §2의 6개 본문 섹션 + 푸터를 하나의 페이지로 구현
 |---|---|
 | 2026-12-01 | GitHub 공개 저장소 생성 `Bumpercarkamikaze/seongho-flow-web` (사용자 결정: Public) |
 | 2026-12-01 | Cloudflare Pages 프로젝트 `seongho-flow-web` 생성, production 배포 → https://seongho-flow-web.pages.dev (커밋 `cee8ef6`). 사용자가 보드 3장 포함 공개 배포를 승인. 배포 후 HTML·보드 3장·favicon 200 응답, 브라우저 렌더링·콘솔 오류 없음 확인 |
+| 2026-12-01 | GitHub Actions 자동 배포 연결. `main` push → 빌드 → `wrangler pages deploy`. 첫 실행(커밋 `3c26f64`) 성공, Cloudflare production 배포 반영 확인. Secrets `CLOUDFLARE_API_TOKEN`(Pages Edit 권한, 사용자 발급)·`CLOUDFLARE_ACCOUNT_ID`는 사용자가 등록 |
 
-- 배포 방식은 wrangler 직접 업로드다. GitHub에 push해도 사이트는 자동으로 바뀌지 않는다 (README "배포" 참고).
+- 배포 방식: `main`에 push하면 자동 배포된다 (README "배포" 참고). 직접 업로드로 만든 프로젝트라 대시보드 Git 연결 대신 GitHub Actions를 쓴다.
 - 같은 Cloudflare 계정의 기존 `mini-chat` Pages 프로젝트는 건드리지 않았다.
 
 ## 7. 다음 검수 과제
@@ -85,4 +86,4 @@ WEBSITE_SPEC §2의 6개 본문 섹션 + 푸터를 하나의 페이지로 구현
 3. P1 시안: SF-04 조감도, PW-01/PW-02 픽업월, QS-02 텔레스코픽 보드 → `assets`에서 `src`만 채우면 반영
 4. 원본 보드 3개의 출처 표기 문구 확정
 5. 1920px 발표 화면·프로젝터에서 리허설, 필요 시 글자 크기 토큰 조정
-6. (선택) Cloudflare 대시보드에서 Git 연결로 바꿔 push 시 자동 배포
+6. Cloudflare API 토큰 만료일을 정했다면 만료 전 재발급 후 Secret 갱신
